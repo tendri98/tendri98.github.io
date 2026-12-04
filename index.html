@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Games</title>
+<meta name="description" content="Ücretsiz bağımsız oyunlar. Free indie games.">
+<link rel="icon" href="games/dig-dig-digga/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1 class="logo">⛏ <span data-tr="OYUNLARIM" data-en="MY GAMES">MY GAMES</span></h1>
+    <button id="lang" class="btn small" type="button">TR</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro" data-tr="Kendi yaptığım ücretsiz oyunlar. İndirmeden, direkt tarayıcıda oyna!" data-en="Free games I made myself. No download, play right in your browser!">Free games I made myself. No download, play right in your browser!</p>
+  <div id="games"></div>
+</main>
+
+<footer class="wrap foot">
+  <p data-tr="En iyi Chrome, Edge veya Firefox ile çalışır. Telefonda yatay tut, ekran tuşları çıkar. İlk açılış biraz sürebilir (~55 MB)." data-en="Works best in Chrome, Edge or Firefox. On a phone, hold it sideways for touch controls. The first load can take a moment (~55 MB).">Works best in Chrome, Edge or Firefox. On a phone, hold it sideways for touch controls. The first load can take a moment (~55 MB).</p>
+  <p class="dim">© <span id="year"></span></p>
+</footer>
+
+<div id="lightbox" hidden><img alt=""></div>
+
+<script src="games.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

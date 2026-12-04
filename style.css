@@ -1,0 +1,95 @@
+@font-face { font-family: "Jersey"; src: url("fonts/Jersey10-Regular.ttf"); font-display: swap; }
+@font-face { font-family: "Press"; src: url("fonts/PressStart2P-Regular.ttf"); font-display: swap; }
+
+:root {
+  --bg: #1b1410;
+  --bg2: #2a1f18;
+  --panel: #3a2c22;
+  --edge: #120c09;
+  --text: #f3e6cf;
+  --dim: #b89f80;
+  --orange: #f08a24;
+  --orange-d: #b55a10;
+  --yellow: #f6c445;
+  --green: #5fd36a;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg) repeating-linear-gradient(45deg, transparent 0 22px, rgba(0,0,0,.18) 22px 44px);
+  color: var(--text);
+  font: 22px/1.3 "Jersey", system-ui, sans-serif;
+  image-rendering: pixelated;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+.top {
+  background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, #222 14px 28px);
+  padding: 6px 0;
+  border-bottom: 4px solid var(--edge);
+}
+.top-in {
+  background: var(--bg2); border: 4px solid var(--edge);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+}
+.logo { margin: 0; font: 18px/1.2 "Press", monospace; color: var(--yellow); text-shadow: 3px 3px 0 var(--edge); }
+
+.intro { font-size: 26px; text-align: center; margin: 28px 0; }
+
+.card {
+  background: var(--panel);
+  border: 4px solid var(--edge);
+  box-shadow: inset 0 0 0 4px #5a4433, 6px 6px 0 rgba(0,0,0,.5);
+  padding: 20px;
+  margin-bottom: 32px;
+}
+.card-head { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
+.icon { width: 72px; height: 72px; image-rendering: auto; }
+.card h2 { margin: 0; font: 22px/1.3 "Press", monospace; color: var(--yellow); text-shadow: 3px 3px 0 var(--edge); }
+.meta { margin-top: 6px; }
+.badge { background: var(--green); color: var(--edge); padding: 0 8px; border: 2px solid var(--edge); }
+.ver { color: var(--dim); }
+
+.hero, .shots img {
+  display: block; width: 100%; height: auto;
+  border: 4px solid var(--edge); cursor: zoom-in; background: #000;
+}
+.desc { font-size: 24px; margin: 16px 0 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tags span { background: var(--bg2); border: 2px solid var(--edge); padding: 0 8px; color: var(--dim); }
+
+.btn {
+  display: inline-flex; flex-direction: column; align-items: center;
+  font: 16px/1.4 "Press", monospace; color: #fff; text-decoration: none; cursor: pointer;
+  background: var(--orange); border: 4px solid var(--edge);
+  box-shadow: inset -4px -4px 0 var(--orange-d), inset 4px 4px 0 #ffb25e;
+  padding: 14px 22px;
+}
+.btn small { font: 18px/1.2 "Jersey", sans-serif; opacity: .9; margin-top: 4px; }
+.btn:hover, .btn:focus-visible { filter: brightness(1.12); }
+.btn:active { transform: translate(2px, 2px); }
+.btn.small { font-size: 12px; padding: 8px 12px; }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.card h3 { font: 14px "Press", monospace; color: var(--dim); margin: 26px 0 10px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+
+.foot { text-align: center; color: var(--dim); padding-bottom: 30px; }
+.dim { opacity: .7; }
+
+#lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,.88);
+  display: flex; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; z-index: 10;
+}
+#lightbox[hidden] { display: none; }
+#lightbox img { max-width: 100%; max-height: 100%; border: 4px solid var(--edge); }
+
+@media (max-width: 560px) {
+  .logo { font-size: 13px; }
+  .card { padding: 14px; }
+  .card h2 { font-size: 16px; }
+  .dl .btn { width: 100%; }
+}

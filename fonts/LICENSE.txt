@@ -1,0 +1,8 @@
+Yazı tipleri / Fonts
+
+PressStart2P-Regular.ttf  - "Press Start 2P", Copyright 2012 The Press Start 2P Project Authors (CodeMan38).
+PixelifySans.ttf          - "Pixelify Sans", Copyright 2021 The Pixelify Sans Project Authors.
+Jersey10-Regular.ttf      - "Jersey 10", Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jersey).
+
+All fonts are licensed under the SIL Open Font License, Version 1.1 and were obtained from Google Fonts
+(https://fonts.google.com). Full license text: https://openfontlicense.org
