@@ -5,8 +5,8 @@
   if (lang !== "tr") lang = "en";
 
   const T = {
-    tr: { play: "OYNA", shots: "Ekran görüntüleri", free: "ÜCRETSİZ" },
-    en: { play: "PLAY", shots: "Screenshots", free: "FREE" }
+    tr: { board: "SKOR TABLOSU", play: "OYNA", shots: "Ekran görüntüleri", free: "ÜCRETSİZ" },
+    en: { board: "HIGH SCORES", play: "PLAY", shots: "Screenshots", free: "FREE" }
   };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,7 +29,7 @@
         ${g.shots && g.shots.length ? `<img class="hero" src="${esc(g.shots[0])}" alt="${esc(g.title)}" data-zoom>` : ""}
         <p class="desc">${esc((g.desc && (g.desc[lang] || g.desc.tr)) || "")}</p>
         <div class="tags">${(g.tags || []).map(x => `<span>${esc(x)}</span>`).join("")}</div>
-        ${g.play ? `<div class="dl"><a class="btn" href="${esc(g.play)}">${t.play} <small>${esc((g.platform && (g.platform[lang] || g.platform.tr)) || "")}</small></a></div>` : ""}
+        ${g.play ? `<div class="dl"><a class="btn" href="${esc(g.play)}">${t.play} <small>${esc((g.platform && (g.platform[lang] || g.platform.tr)) || "")}</small></a>${g.board ? ` <a class="btn" href="${esc(g.board)}">🏆 ${t.board}</a>` : ""}</div>` : ""}
         ${g.shots && g.shots.length > 1 ? `
         <h3>${t.shots}</h3>
         <div class="shots">${g.shots.slice(1).map(s => `<img src="${esc(s)}" alt="" loading="lazy" data-zoom>`).join("")}</div>` : ""}

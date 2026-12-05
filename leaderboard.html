@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dig dig digga! - Daily mine leaderboard</title>
+<link rel="icon" href="games/dig-dig-digga/icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+.board { width: 100%; border-collapse: collapse; font-size: 24px; }
+.board td { padding: 6px 10px; border-bottom: 2px solid var(--edge); }
+.board td.r { text-align: right; width: 3em; color: var(--dim); }
+.board td.s { text-align: right; color: var(--green); }
+.board tr.top1 td { color: var(--yellow); }
+.daynav { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 10px 0 18px; flex-wrap: wrap; }
+.daynav b { font: 14px "Press", monospace; color: var(--yellow); min-width: 11em; text-align: center; }
+.note { text-align: center; color: var(--dim); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <h1 class="logo"><a href="index.html" style="color:inherit;text-decoration:none">⛏ dig dig digga!</a></h1>
+    <button id="lang" class="btn small" type="button">TR</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <h2 style="font:18px 'Press',monospace;color:var(--yellow);text-align:center;margin:4px 0 6px" data-tr="GÜNLÜK MADEN" data-en="DAILY MINE">DAILY MINE</h2>
+    <p class="note" data-tr="Her gün herkes aynı haritayı oynar. Gün UTC saatine göre değişir (Türkiye'de 03:00)." data-en="Everyone plays the same map each day. The day changes at midnight UTC.">Everyone plays the same map each day. The day changes at midnight UTC.</p>
+    <div class="daynav">
+      <button class="btn small" id="prev" type="button">◀</button>
+      <b id="date"></b>
+      <button class="btn small" id="next" type="button">▶</button>
+    </div>
+    <table class="board"><tbody id="rows"></tbody></table>
+    <p class="note" id="msg"></p>
+    <div class="dl" style="text-align:center;margin-top:16px"><a class="btn" href="games/dig-dig-digga/play/index.html" data-tr="OYNA" data-en="PLAY">PLAY</a></div>
+  </div>
+</main>
+<script src="leaderboard.js"></script>
+</body>
+</html>
