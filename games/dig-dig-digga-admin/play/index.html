@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+<title>dig dig digga! ADMIN</title>
+<link rel="icon" href="../icon.png">
+<style>
+html, body, #canvas { margin: 0; padding: 0; border: 0; }
+body { color: #f3e6cf; background: #000; overflow: hidden; touch-action: none; font: 20px sans-serif; }
+#canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+#canvas:focus { outline: none; }
+#status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #1b1410; }
+#status img { width: min(192px, 30vh); border-radius: 12px; }
+#bar { width: min(420px, 80vw); height: 22px; border: 4px solid #120c09; background: #3a2c22; }
+#fill { height: 100%; width: 0; background: #f08a24; }
+#msg { max-width: 600px; text-align: center; padding: 0 16px; white-space: pre-line; }
+#back { position: absolute; top: 8px; left: 8px; z-index: 5; color: #f3e6cf; background: rgba(0,0,0,.5); padding: 2px 8px; text-decoration: none; font-size: 14px; }
+#rotate { display: none; position: fixed; inset: 0; z-index: 20; background: #1b1410; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 16px; }
+#rotate .ph { width: 60px; height: 100px; border: 6px solid #f08a24; border-radius: 10px; animation: rot 1.6s ease-in-out infinite; }
+@keyframes rot { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) { .mobile #rotate { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="gate" style="position:fixed;inset:0;z-index:30;background:#1b1410;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px">
+  <div style="font-size:26px;color:#f08a24">ADMIN</div>
+  <div>Şifre / Password</div>
+  <input id="pw" type="password" inputmode="numeric" autocomplete="off" style="font-size:22px;padding:6px 10px;width:180px;text-align:center">
+  <button id="go" style="font-size:18px;padding:6px 18px">Gir / Enter</button>
+  <div id="pwmsg" style="color:#e05040;min-height:24px"></div>
+</div>
+<script>
+// [İSTEK 2026-12-06] Admin sürümü yalnızca şifreyle açılır. Yalnızca sayfadaki bir kilittir (sunucu yok).
+const PW_HASH = "5f395d07369071a505ef926527de2ac53e8c29e103dc63398315bc276224b81a";
+async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+function gate() {
+  return new Promise(ok => {
+    const g = document.getElementById("gate");
+    if (sessionStorage.getItem("dd_admin") === PW_HASH) { g.remove(); ok(); return; }
+    const pw = document.getElementById("pw"), m = document.getElementById("pwmsg");
+    const tryIt = async () => {
+      if (await sha(pw.value) === PW_HASH) { sessionStorage.setItem("dd_admin", PW_HASH); g.remove(); ok(); }
+      else { m.textContent = "Yanlış şifre / Wrong password"; pw.value = ""; pw.focus(); }
+    };
+    document.getElementById("go").onclick = tryIt;
+    pw.addEventListener("keydown", e => { if (e.key === "Enter") tryIt(); });
+    pw.focus();
+  });
+}
+</script>
+
+<a id="back" href="../../../index.html">← Games</a>
+<div id="rotate"><div class="ph"></div><div>Turn your phone sideways<br>Telefonu yan çevir</div></div>
+<div id="status">
+  <img src="../icon.png" alt="">
+  <div id="bar"><div id="fill"></div></div>
+  <div id="msg">Loading… / Yükleniyor…</div>
+</div>
+<script>
+// Telefon/tablet algıla: oyun bunu "mobile" olarak görür ve ekran tuşlarını açar (index.js'deki küçük ek).
+(function () {
+  const ua = navigator.userAgent;
+  let coarse = false;
+  try { coarse = matchMedia("(pointer: coarse)").matches; } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  window.DD_MOBILE = q.has("touch") ? q.get("touch") !== "0"
+    : /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && coarse);
+  if (!window.DD_MOBILE) return;
+  document.documentElement.classList.add("mobile");
+  // Telefonlarda çözünürlüğü biraz düşür: daha akıcı, pil dostu.
+  const realDpr = window.devicePixelRatio || 1;
+  try { Object.defineProperty(window, "devicePixelRatio", { get: () => Math.min(realDpr, 1.5), configurable: true }); } catch (e) {}
+  // İlk dokunuşta tam ekran + yatay kilit (tarayıcı izin verirse).
+  const goFull = () => {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen;
+    try {
+      const p = req && !document.fullscreenElement ? req.call(el, { navigationUI: "hide" }) : null;
+      Promise.resolve(p).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape")).catch(() => {});
+    } catch (e) {}
+  };
+  document.addEventListener("touchend", goFull, { passive: true });
+})();
+</script>
+<script>
+// index.wasm 4 parçaya bölündü (dosya boyutu sınırları için); burada birleştiriliyor.
+(function () {
+  const N = "../../dig-dig-digga/play/";   // motor dosyaları normal oyundan paylaşılır
+  const PARTS = [N + "index.part0.wasm", N + "index.part1.wasm", N + "index.part2.wasm", N + "index.part3.wasm"];
+  const realFetch = window.fetch.bind(window);
+  window.fetch = function (input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    if (/index\.wasm(\?|$)/.test(url)) {
+      return Promise.all(PARTS.map(n => realFetch(new URL(n, location.href).href).then(r => { if (!r.ok) throw new Error(n + " " + r.status); return r.blob(); })))
+        .then(bs => new Response(new Blob(bs), { status: 200, headers: { "Content-Type": "application/wasm" } }));
+    }
+    return realFetch(input, init);
+  };
+})();
+</script>
+<script src="../../dig-dig-digga/play/index.js"></script>
+<script>
+const GODOT_CONFIG = {
+  args: [], canvasResizePolicy: 2, ensureCrossOriginIsolationHeaders: false,
+  executable: "index", experimentalVK: false, focusCanvas: true, gdextensionLibs: [],
+  mainPack: "index.pack.wasm",
+  fileSizes: { "index.pack.wasm": 15513968, "index.wasm": 43699190 }
+};
+const engine = new Engine(GODOT_CONFIG);
+const statusEl = document.getElementById("status"), fill = document.getElementById("fill"), msg = document.getElementById("msg");
+const missing = Engine.getMissingFeatures({ threads: false });
+if (missing.length) {
+  msg.textContent = "Your browser can't run this game (WebGL 2 needed). Try Chrome, Edge or Firefox.\nTarayıcın bu oyunu çalıştıramıyor:\n" + missing.join("\n");
+} else {
+  gate().then(() => engine.startGame({
+    onProgress: (cur, total) => { if (total > 0) fill.style.width = (100 * cur / total) + "%"; }
+  }).then(() => { statusEl.remove(); document.getElementById("back").remove(); },
+          err => { console.error(err); msg.textContent = "Hata / Error: " + (err && err.message || err); }));
+}
+</script>
+</body>
+</html>

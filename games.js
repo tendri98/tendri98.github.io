@@ -27,6 +27,20 @@ window.GAMES = [
     board: "leaderboard.html",   // günlük maden skor tablosu
     play: "games/dig-dig-digga/play/index.html",   // tarayıcıda oynanan sürümün klasörü
     platform: { tr: "Bilgisayarda veya telefonda, tarayıcıda oyna", en: "Play in your browser on computer or phone" }
+  },
+  {
+    id: "dig-dig-digga-admin",
+    title: "dig dig digga! ADMIN",
+    version: "v0.0.2",
+    icon: "games/dig-dig-digga-admin/icon.png",
+    tags: ["Admin", "Şifreli / Password"],
+    desc: {
+      tr: "Geliştirici sürümü: her şey açık, admin paneli (F1), sınırsız para. Şifreyle girilir, kayıtları normal oyundan ayrıdır ve skor tablosuna yazılmaz.",
+      en: "Developer build: everything unlocked, admin panel (F1), unlimited money. Password protected, separate saves, no high-score entries."
+    },
+    shots: [],
+    play: "games/dig-dig-digga-admin/play/index.html",
+    platform: { tr: "Şifreyle, tarayıcıda", en: "Password, in your browser" }
   }
 
   // , {  ← ikinci oyun buraya (başındaki virgülü unutma)
