@@ -33,7 +33,7 @@ async function load() {
     const r = await fetch(`${DB}/daily/${day}.json?orderBy=%22s%22&limitToLast=${TOP}`);
     if (!r.ok) throw new Error(r.status);
     const data = await r.json() || {};
-    const list = Object.values(data).filter(e => e && typeof e.s === "number" && e.s >= 0 && e.s <= 500000)
+    const list = Object.values(data).filter(e => e && typeof e.s === "number" && e.s >= 0 && e.s <= 1e15)
       .sort((a, b) => b.s - a.s);
     msg.textContent = list.length ? "" : T[lang].none;
     rows.innerHTML = list.map((e, i) =>
