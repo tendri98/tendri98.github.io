@@ -25,6 +25,8 @@ window.GAMES = [
       "games/dig-dig-digga/shot6.jpg"
     ],
     board: "leaderboard.html",   // günlük maden skor tablosu
+    apk: "games/dig-dig-digga/dig-dig-digga.apk",   // Android APK indirme
+    apkName: "dig dig digga.apk",
     play: "games/dig-dig-digga/play/index.html",   // tarayıcıda oynanan sürümün klasörü
     platform: { tr: "Bilgisayarda veya telefonda, tarayıcıda oyna", en: "Play in your browser on computer or phone" }
   },
